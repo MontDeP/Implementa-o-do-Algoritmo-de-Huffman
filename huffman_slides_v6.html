@@ -1,0 +1,531 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f0;--white:#fff;--black:#181816;--gray:#6a6a66;--lgray:#b0afa8;
+  --border:#e0ddd5;--accent:#185FA5;--al:#E6F1FB;
+  --teal:#0F6E56;--tl:#E1F5EE;
+  --amber:#BA7517;--ambl:#FAEEDA;
+  --coral:#D85A30;--corl:#FAECE7;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Instrument Sans',sans-serif;
+}
+body{background:var(--bg);font-family:var(--sans);}
+.wrap{width:100%;padding-bottom:1.5rem;}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.5rem;background:var(--white);border-bottom:.5px solid var(--border);position:sticky;top:0;z-index:100;}
+.nav-left{display:flex;align-items:center;gap:10px;}
+.nav-logo{width:30px;height:30px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.nav-logo span{color:#fff;font-size:13px;font-weight:500;}
+.nav-title{font-size:14px;color:var(--gray);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:260px;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:background .2s;}
+.dot.on{background:var(--accent);}
+.nbtn{padding:6px 16px;border:.5px solid var(--border);background:var(--white);border-radius:7px;cursor:pointer;font-size:13px;font-family:var(--sans);color:var(--black);transition:background .15s;}
+.nbtn:hover{background:var(--bg);}
+.nbtn:disabled{opacity:.3;cursor:default;}
+.ncnt{font-size:13px;color:var(--gray);min-width:44px;text-align:center;}
+.sw{padding:1.25rem;}
+.slide{display:none;background:var(--white);border:.5px solid var(--border);border-radius:16px;overflow:hidden;min-height:500px;}
+.slide.on{display:flex;flex-direction:column;}
+.sc{padding:2.5rem 3rem 2rem;flex:1;display:flex;flex-direction:column;}
+.sh{margin-bottom:1.5rem;}
+.snum{font-size:12px;color:var(--lgray);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;}
+.stitle{font-family:var(--serif);font-size:30px;color:var(--black);font-weight:400;line-height:1.2;}
+.sline{width:36px;height:3px;background:var(--accent);margin-top:.6rem;border-radius:2px;}
+.sfooter{margin-top:auto;padding-top:.85rem;border-top:.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.sfooter span{font-size:12px;color:var(--lgray);}
+.capa{flex-direction:row;min-height:500px;}
+.cl{background:var(--accent);flex:0 0 44%;padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;}
+.cr{flex:1;padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;}
+.ctag{font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem;}
+.ctitle{font-family:var(--serif);font-size:34px;color:#fff;line-height:1.2;font-weight:400;}
+.ctitle em{font-style:italic;opacity:.8;}
+.csub{font-size:14px;color:rgba(255,255,255,.65);margin-top:.75rem;font-weight:300;line-height:1.6;}
+.cbadges{display:flex;flex-direction:column;gap:7px;margin-top:1.75rem;}
+.cbadge{font-size:12px;color:rgba(255,255,255,.85);padding:6px 13px;border:.5px solid rgba(255,255,255,.25);border-radius:22px;width:fit-content;}
+.cr h2{font-family:var(--serif);font-size:22px;color:var(--black);font-weight:400;margin-bottom:.6rem;}
+.cr p{font-size:14px;color:var(--gray);line-height:1.7;}
+.repo-box{background:var(--bg);border:.5px solid var(--border);border-radius:9px;padding:.9rem 1.1rem;margin-top:1.1rem;}
+.repo-box p{font-size:12.5px;color:var(--gray);margin-bottom:5px;}
+.repo-box a{font-size:13px;color:var(--accent);text-decoration:none;font-family:'Courier New',monospace;word-break:break-all;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{padding:6px 14px;border:.5px solid var(--border);border-radius:22px;font-size:13px;color:var(--black);}
+.cfooter{font-size:12px;color:var(--lgray);margin-top:.5rem;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.card{background:var(--bg);border:.5px solid var(--border);border-radius:12px;padding:1.25rem;}
+.ci{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:.7rem;font-size:18px;}
+.ci.b{background:var(--al);color:var(--accent);}
+.ci.t{background:var(--tl);color:var(--teal);}
+.ci.a{background:var(--ambl);color:var(--amber);}
+.ci.c{background:var(--corl);color:var(--coral);}
+.card h3{font-size:15px;font-weight:500;color:var(--black);margin-bottom:.35rem;}
+.card p{font-size:13.5px;color:var(--gray);line-height:1.6;}
+.steps{display:flex;flex-direction:column;gap:12px;}
+.step{display:flex;align-items:flex-start;gap:13px;}
+.sn{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.sn.t{background:var(--teal);}
+.sb h3{font-size:15px;font-weight:500;color:var(--black);}
+.sb p{font-size:13.5px;color:var(--gray);line-height:1.55;margin-top:3px;}
+.cb{background:#1e1e2e;border-radius:10px;padding:1.1rem 1.25rem;font-family:'Courier New',monospace;font-size:13px;line-height:1.85;overflow-x:auto;}
+.kw{color:#89b4fa;}.fn{color:#cba6f7;}.st{color:#a6e3a1;}.cm{color:#585b70;}.nm{color:#fab387;}.bs{color:#cdd6f4;}
+.ft{width:100%;border-collapse:collapse;font-size:14px;}
+.ft th{text-align:left;padding:9px 12px;background:var(--al);color:var(--accent);font-weight:500;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;}
+.ft td{padding:9px 12px;border-bottom:.5px solid var(--border);color:var(--black);vertical-align:top;}
+.ft td:first-child{font-weight:500;}
+.ft tr:last-child td{border-bottom:none;}
+.mono{font-family:'Courier New',monospace;font-size:12.5px;background:var(--bg);padding:2px 6px;border-radius:4px;color:var(--accent);}
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;}
+.badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:22px;font-weight:500;}
+.bb{background:var(--al);color:var(--accent);}
+.bt{background:var(--tl);color:var(--teal);}
+.ba{background:var(--ambl);color:var(--amber);}
+.bc{background:var(--corl);color:var(--coral);}
+.hb{border-radius:10px;padding:.9rem 1.1rem;border:.5px solid;}
+.hb-t{background:var(--tl);border-color:#9FE1CB;}
+.hb-t p{font-size:14px;color:var(--teal);line-height:1.6;}
+.hb-b{background:var(--al);border-color:#B5D4F4;}
+.hb-b p{font-size:14px;color:var(--accent);line-height:1.6;}
+.hb-a{background:var(--ambl);border-color:#FAC775;}
+.hb-a p{font-size:14px;color:var(--amber);line-height:1.6;}
+.mrow{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:start;}
+.mfile{font-family:'Courier New',monospace;font-size:13px;padding:7px 10px;background:var(--al);color:var(--accent);border-radius:7px;text-align:center;font-weight:500;}
+.mdesc{background:var(--bg);border:.5px solid var(--border);border-radius:7px;padding:7px 12px;}
+.mdesc h3{font-size:14px;font-weight:500;color:var(--black);}
+.mdesc p{font-size:13px;color:var(--gray);line-height:1.45;margin-top:2px;}
+.hexbox{background:#1e1e2e;border-radius:10px;padding:1rem 1.25rem;font-family:'Courier New',monospace;font-size:13px;line-height:2.1;}
+.ho{color:#585b70;}.hc{color:#89b4fa;}.hs{color:#a6e3a1;}.hf{color:#cba6f7;}.hp{color:#fab387;}.hpay{color:#f38ba8;}.hco{color:#585b70;}
+.rt-table{width:100%;border-collapse:collapse;font-size:14px;}
+.rt-table th{padding:9px 12px;background:var(--al);color:var(--accent);font-size:12.5px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;text-align:left;}
+.rt-table th:not(:first-child){text-align:right;}
+.rt-table td{padding:9px 12px;border-bottom:.5px solid var(--border);vertical-align:middle;}
+.rt-table td:not(:first-child){text-align:right;}
+.rt-table tr:last-child td{border-bottom:none;}
+.fname{font-family:'Courier New',monospace;font-size:13px;color:var(--black);}
+.fdesc{font-size:12px;color:var(--gray);}
+.tree-box{background:#1e1e2e;border-radius:10px;padding:1.25rem 1.5rem;font-family:'Courier New',monospace;font-size:15px;line-height:2.1;color:#cdd6f4;}
+.final{align-items:center;justify-content:center;text-align:center;padding:3rem 2.5rem;}
+.fin-icon{width:72px;height:72px;border-radius:50%;background:var(--al);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;}
+.fin-icon i{font-size:32px;color:var(--accent);}
+.fin-t{font-family:var(--serif);font-size:34px;color:var(--black);margin-bottom:.5rem;}
+.fin-s{font-size:15px;color:var(--gray);}
+</style>
+
+<div class="wrap">
+<div class="nav">
+  <div class="nav-left">
+    <div class="nav-logo"><span>HF</span></div>
+    <span class="nav-title">Algoritmo de Huffman — Estrutura de Dados II</span>
+  </div>
+  <div class="nav-right">
+    <div class="dots" id="dots"></div>
+    <span class="ncnt" id="cnt">1 / 12</span>
+    <button class="nbtn" id="pb" onclick="go(-1)" disabled>←</button>
+    <button class="nbtn" id="nb" onclick="go(1)">→</button>
+  </div>
+</div>
+
+<div class="sw">
+
+<!-- S1 CAPA -->
+<div class="slide capa on" id="s1">
+  <div class="cl">
+    <div>
+      <div class="ctag">Estrutura de Dados II · Trabalho Prático</div>
+      <div class="ctitle">Implementação do<br><em>Algoritmo de Huffman</em></div>
+      <div class="csub">Compressão e descompressão de arquivos sem perda em linguagem C</div>
+    </div>
+    <div class="cbadges">
+      <span class="cbadge">Árvore Binária</span>
+      <span class="cbadge">Min-Heap — Fila de Prioridade</span>
+      <span class="cbadge">Codificação de Prefixo (Prefix-Free)</span>
+      <span class="cbadge">6 módulos em C</span>
+    </div>
+  </div>
+  <div class="cr">
+    <div>
+      <h2>Compressão sem perda de dados</h2>
+      <p>Utilitário de linha de comando que comprime e descomprime qualquer arquivo, reconstruindo-o byte a byte sem nenhuma perda de informação.</p>
+      <div class="repo-box">
+        <p><i class="ti ti-brand-github" aria-hidden="true" style="vertical-align:-2px;margin-right:5px;color:var(--accent);"></i>Repositório público</p>
+        <a href="https://github.com/MontDeP/Implementa-o-do-Algoritmo-de-Huffman" target="_blank">github.com/MontDeP/Implementa-o-do-Algoritmo-de-Huffman</a>
+      </div>
+    </div>
+    <div>
+      <div class="chips" style="margin-bottom:.6rem;">
+        <div class="chip">Maurício Monteiro</div>
+        <div class="chip">Heitor Fernandes</div>
+        <div class="chip">Mathues Solino</div>
+      </div>
+      <div class="cfooter">Ciência da Computação · 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 O QUE É -->
+<div class="slide" id="s2">
+  <div class="sc">
+    <div class="sh"><div class="snum">01 · contexto</div><div class="stitle">O que é o Algoritmo de Huffman?</div><div class="sline"></div></div>
+    <div class="g2" style="margin-bottom:1.1rem;">
+      <div class="card"><div class="ci b"><i class="ti ti-history" aria-hidden="true"></i></div><h3>Origem</h3><p>Criado por David A. Huffman em 1952. Um dos algoritmos de compressão sem perda mais influentes da história da computação.</p></div>
+      <div class="card"><div class="ci t"><i class="ti ti-binary" aria-hidden="true"></i></div><h3>Ideia central</h3><p>Bytes frequentes recebem códigos curtos (2–3 bits). Bytes raros recebem códigos longos. O total de bits cai.</p></div>
+      <div class="card"><div class="ci a"><i class="ti ti-topology-star" aria-hidden="true"></i></div><h3>Estruturas usadas</h3><p>Árvore Binária, Min-Heap e Tabela de Frequências com os 256 bytes possíveis.</p></div>
+      <div class="card"><div class="ci c"><i class="ti ti-world" aria-hidden="true"></i></div><h3>Usado no mundo real</h3><p>ZIP, GZIP, JPEG, MP3 e HTTP/2 usam Huffman internamente. O gzip combina LZ77 + Huffman.</p></div>
+    </div>
+    <div class="hb hb-b">
+      <p><strong style="font-weight:500;">Compressão sem perda</strong> significa que o arquivo original pode ser reconstruído exatamente — diferente do JPEG, que descarta informação para ganhar tamanho.</p>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>2 / 12</span></div>
+  </div>
+</div>
+
+<!-- S3 EXEMPLO PARTE 1 -->
+<div class="slide" id="s3">
+  <div class="sc">
+    <div class="sh"><div class="snum">02 · algoritmo</div><div class="stitle">Como funciona — exemplo "AAABBC"</div><div class="sline"></div></div>
+    <div class="tcol" style="flex:1;align-items:start;">
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="sb"><h3>Contar frequências</h3><p>Lê o arquivo byte a byte. Resultado: A=3 · B=2 · C=1</p></div></div>
+        <div class="step"><div class="sn">2</div><div class="sb"><h3>Inserir no Min-Heap</h3><p>Cada símbolo vira um nó folha. A fila organiza pelo menor valor: <strong style="font-weight:500;">[C(1), B(2), A(3)]</strong></p></div></div>
+        <div class="step"><div class="sn">3</div><div class="sb"><h3>Construir a árvore</h3><p>Iter 1: retira C(1) + B(2) → cria CB(3)<br>Iter 2: retira A(3) + CB(3) → cria raiz(6)</p></div></div>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.07em;">Árvore resultante</p>
+        <div class="tree-box">
+<span style="color:#cba6f7;">&nbsp;&nbsp;&nbsp;&nbsp;raiz(6)</span>
+<span style="color:#585b70;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;\</span>
+<span style="color:#a6e3a1;">&nbsp;&nbsp;A(3)&nbsp;&nbsp;CB(3)</span>
+<span style="color:#585b70;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;\</span>
+<span style="color:#89b4fa;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;C(1)&nbsp;B(2)</span>
+        </div>
+        <div class="hb hb-b" style="margin-top:1rem;">
+          <p>Esquerda = bit <strong style="font-weight:500;">0</strong> &nbsp;·&nbsp; Direita = bit <strong style="font-weight:500;">1</strong><br>Percorre-se da raiz até cada folha para gerar o código.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>3 / 12</span></div>
+  </div>
+</div>
+
+<!-- S4 EXEMPLO PARTE 2 -->
+<div class="slide" id="s4">
+  <div class="sc">
+    <div class="sh"><div class="snum">02 · algoritmo</div><div class="stitle">Gerando e aplicando os códigos</div><div class="sline"></div></div>
+    <div class="tcol" style="flex:1;align-items:start;">
+      <div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin-bottom:.85rem;text-transform:uppercase;letter-spacing:.07em;">Tabela de códigos gerada</p>
+        <table class="ft" style="margin-bottom:1.1rem;">
+          <thead><tr><th>Símbolo</th><th>Caminho</th><th>Código</th><th>Bits</th></tr></thead>
+          <tbody>
+            <tr><td style="font-family:'Courier New',monospace;">A</td><td>← esquerda</td><td style="font-family:'Courier New',monospace;color:var(--teal);font-weight:500;">0</td><td>1 bit</td></tr>
+            <tr><td style="font-family:'Courier New',monospace;">C</td><td>→ direita → esquerda</td><td style="font-family:'Courier New',monospace;color:var(--accent);font-weight:500;">10</td><td>2 bits</td></tr>
+            <tr><td style="font-family:'Courier New',monospace;">B</td><td>→ direita → direita</td><td style="font-family:'Courier New',monospace;color:var(--accent);font-weight:500;">11</td><td>2 bits</td></tr>
+          </tbody>
+        </table>
+        <div class="hb hb-t">
+          <p><strong style="font-weight:500;">Prefix-free:</strong> nenhum código é prefixo de outro — permite decodificar bit a bit sem ambiguidade.</p>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin-bottom:.85rem;text-transform:uppercase;letter-spacing:.07em;">Codificando "AAABBC"</p>
+        <div class="cb"><span class="cm">A  A  A  B  B  C</span>
+<span class="st">0  0  0  11 11 10</span>
+
+<span class="cm">= 00011110 (1 byte)</span>
+<span class="cm">+ 7 bits de padding</span></div>
+        <div class="hb hb-b" style="margin-top:1rem;">
+          <p>Original: 6 × 8 = <strong style="font-weight:500;">48 bits</strong><br>Codificado: <strong style="font-weight:500;">8 bits</strong> + cabeçalho<br>Para textos grandes, a economia é enorme.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>4 / 12</span></div>
+  </div>
+</div>
+
+<!-- S5 ARQUITETURA -->
+<div class="slide" id="s5">
+  <div class="sc">
+    <div class="sh"><div class="snum">03 · arquitetura</div><div class="stitle">Estrutura do projeto — 6 módulos em C</div><div class="sline"></div></div>
+    <div class="tcol" style="flex:1;align-items:start;">
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <div class="mrow"><div class="mfile">main.c</div><div class="mdesc"><h3>Ponto de entrada</h3><p>Lê os argumentos <span class="mono">-c</span> ou <span class="mono">-d</span> e chama encode() ou decode().</p></div></div>
+        <div style="text-align:center;color:var(--lgray);font-size:18px;">↓</div>
+        <div class="mrow"><div class="mfile">encode.c</div><div class="mdesc"><h3>Compressor</h3><p>Conta frequências, constrói a árvore, escreve o cabeçalho e o payload bit a bit.</p></div></div>
+        <div class="mrow" style="margin-top:4px;"><div class="mfile" style="background:var(--tl);color:var(--teal);">decode.c</div><div class="mdesc"><h3>Descompressor</h3><p>Lê o cabeçalho, reconstrói a árvore e decodifica o payload bit a bit.</p></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <div class="mrow"><div class="mfile" style="background:var(--ambl);color:var(--amber);">tree.c</div><div class="mdesc"><h3>Árvore de Huffman</h3><p>Cria nós folha e internos. DFS recursivo percorre a árvore e gera os códigos de prefixo.</p></div></div>
+        <div style="text-align:center;color:var(--lgray);font-size:18px;">↑ usa</div>
+        <div class="mrow"><div class="mfile" style="background:var(--corl);color:var(--coral);">heap.c</div><div class="mdesc"><h3>Min-Heap</h3><p>Array com sift_up / sift_down. Inserção e remoção do menor em O(log n).</p></div></div>
+        <div style="text-align:center;color:var(--lgray);font-size:14px;">+ usa</div>
+        <div class="mrow"><div class="mfile" style="background:#f0f0f0;color:#444;">bitio.c</div><div class="mdesc"><h3>I/O em bits</h3><p>Abstração para escrever e ler bits num arquivo binário. Usado por encode e decode.</p></div></div>
+      </div>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>5 / 12</span></div>
+  </div>
+</div>
+
+<!-- S6 COMPRESSOR -->
+<div class="slide" id="s6">
+  <div class="sc">
+    <div class="sh"><div class="snum">04 · encode.c</div><div class="stitle">O compressor — passo a passo</div><div class="sline"></div></div>
+    <div class="tcol" style="flex:1;align-items:start;">
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div class="sb"><h3>Conta frequências — O(n)</h3><p>Lê byte a byte e incrementa <span class="mono">freq[byte]</span> — array de 256 posições.</p></div></div>
+        <div class="step"><div class="sn">2</div><div class="sb"><h3>Constrói árvore via heap</h3><p>Chama <span class="mono">tree_build(freq)</span>, que usa o min-heap internamente.</p></div></div>
+        <div class="step"><div class="sn">3</div><div class="sb"><h3>Gera códigos por DFS</h3><p>Percorre a árvore: esquerda = '0', direita = '1'. Cada folha recebe seu código único.</p></div></div>
+        <div class="step"><div class="sn">4</div><div class="sb"><h3>Escreve cabeçalho</h3><p>Count (4B) + pares [byte + freq] + placeholder do padding (1B).</p></div></div>
+        <div class="step"><div class="sn">5</div><div class="sb"><h3>Escreve payload em bits</h3><p>Buffer de 8 bits: empilha os bits de cada código e descarrega quando completa 1 byte.</p></div></div>
+        <div class="step"><div class="sn">6</div><div class="sb"><h3>Patch do padding</h3><p>Retorna ao placeholder e preenche com o número real de bits de lixo (0–7).</p></div></div>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.07em;">Escrita bit a bit</p>
+        <div class="cb"><span class="kw">while</span> ((c = <span class="fn">fgetc</span>(in)) != EOF) {
+  <span class="kw">const char</span> *code = codes[(<span class="kw">uint8_t</span>)c];
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; code[i]; i++) {
+    buf = (buf << <span class="nm">1</span>) | (code[i] - <span class="st">'0'</span>);
+    <span class="kw">if</span> (++bit_count == <span class="nm">8</span>) {
+      <span class="fn">fputc</span>(buf, out);
+      buf = <span class="nm">0</span>; bit_count = <span class="nm">0</span>;
+    }
+  }
+}
+<span class="cm">/* flush do último byte parcial */</span>
+<span class="kw">if</span> (bit_count > <span class="nm">0</span>) {
+  padding = <span class="nm">8</span> - bit_count;
+  <span class="fn">fputc</span>(buf << padding, out);
+}</div>
+      </div>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>6 / 12</span></div>
+  </div>
+</div>
+
+<!-- S7 DESCOMPRESSOR -->
+<div class="slide" id="s7">
+  <div class="sc">
+    <div class="sh"><div class="snum">05 · decode.c</div><div class="stitle">O descompressor — passo a passo</div><div class="sline"></div></div>
+    <div class="tcol" style="flex:1;align-items:start;">
+      <div class="steps">
+        <div class="step"><div class="sn t">1</div><div class="sb"><h3>Lê o cabeçalho</h3><p>Count (4B) → para cada símbolo: byte (1B) + frequência (8B, int64 LE).</p></div></div>
+        <div class="step"><div class="sn t">2</div><div class="sb"><h3>Lê o padding</h3><p>1 byte que informa quantos bits do final devem ser ignorados.</p></div></div>
+        <div class="step"><div class="sn t">3</div><div class="sb"><h3>Reconstrói a árvore</h3><p>As mesmas frequências → mesma árvore. O algoritmo é determinístico.</p></div></div>
+        <div class="step"><div class="sn t">4</div><div class="sb"><h3>Decodifica bit a bit</h3><p>0 → esquerda · 1 → direita. Ao chegar numa folha, escreve o byte e volta à raiz.</p></div></div>
+        <div class="step"><div class="sn t">5</div><div class="sb"><h3>Para em total_symbols</h3><p>Conta os bytes escritos — para quando atinge o total original, ignorando o padding.</p></div></div>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.07em;">Navegação bit a bit na árvore</p>
+        <div class="cb">HNode *cur = root;
+<span class="kw">while</span> (bits_read < total_bits
+    && syms_written < total_symbols) {
+
+  <span class="kw">int</span> bit = (payload[bits_read/<span class="nm">8</span>]
+      >> (<span class="nm">7</span> - bits_read%<span class="nm">8</span>)) & <span class="nm">1</span>;
+  bits_read++;
+
+  cur = bit ? cur->right : cur->left;
+
+  <span class="kw">if</span> (!cur->left && !cur->right) {
+    <span class="fn">fputc</span>(cur->symbol, out);
+    syms_written++;
+    cur = root;
+  }
+}</div>
+        <div class="hb hb-t" style="margin-top:1rem;">
+          <p><strong style="font-weight:500;">Prefix-free garante:</strong> ao chegar numa folha, um símbolo completo foi lido. Recomeça da raiz para o próximo.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>7 / 12</span></div>
+  </div>
+</div>
+
+<!-- S8 FORMATO -->
+<div class="slide" id="s8">
+  <div class="sc">
+    <div class="sh"><div class="snum">06 · formato</div><div class="stitle">Estrutura binária do arquivo .huff</div><div class="sline"></div></div>
+    <table class="ft" style="margin-bottom:1rem;">
+      <thead><tr><th>Campo</th><th>Tamanho</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td>Contagem</td><td><span class="mono">4 bytes (int32 LE)</span></td><td>Quantidade de símbolos distintos no arquivo original</td></tr>
+        <tr><td>Tabela</td><td><span class="mono">count × 9 bytes</span></td><td>Pares: [1 byte símbolo] + [8 bytes frequência (int64 LE)]</td></tr>
+        <tr><td>Padding</td><td><span class="mono">1 byte (0–7)</span></td><td>Quantos bits do último byte do payload ignorar</td></tr>
+        <tr><td>Payload</td><td><span class="mono">variável</span></td><td>Dados originais codificados em bits, empacotados em bytes</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;font-weight:500;color:var(--gray);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.07em;">Exemplo real — arquivo "AAABBC"</p>
+    <div class="hexbox">
+<span class="hco">&nbsp;&nbsp;offset&nbsp;&nbsp;&nbsp;bytes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;campo</span>
+<span class="ho">0x00</span>&nbsp;&nbsp;<span class="hc">03 00 00 00</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hco">← count = 3</span>
+<span class="ho">0x04</span>&nbsp;&nbsp;<span class="hs">41</span> <span class="hf">03 00 00 00 00 00 00 00</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hco">← 'A' freq=3</span>
+<span class="ho">0x0D</span>&nbsp;&nbsp;<span class="hs">42</span> <span class="hf">02 00 00 00 00 00 00 00</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hco">← 'B' freq=2</span>
+<span class="ho">0x16</span>&nbsp;&nbsp;<span class="hs">43</span> <span class="hf">01 00 00 00 00 00 00 00</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hco">← 'C' freq=1</span>
+<span class="ho">0x1F</span>&nbsp;&nbsp;<span class="hp">07</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hco">← 7 bits de padding</span>
+<span class="ho">0x20</span>&nbsp;&nbsp;<span class="hpay">1E</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hco">← 0001 1110 = A A A B B C</span>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>8 / 12</span></div>
+  </div>
+</div>
+
+<!-- S9 HEAP -->
+<div class="slide" id="s9">
+  <div class="sc">
+    <div class="sh"><div class="snum">07 · heap.c</div><div class="stitle">Min-Heap — construção eficiente da árvore</div><div class="sline"></div></div>
+    <div class="tcol" style="flex:1;align-items:start;">
+      <div>
+        <div class="hb hb-a" style="margin-bottom:1rem;">
+          <p>Ordenar a lista a cada inserção custaria <strong style="font-weight:500;">O(n²)</strong>. O min-heap garante inserção e remoção em <strong style="font-weight:500;">O(log n)</strong>.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="sn" style="background:var(--amber);">1</div><div class="sb"><h3>heap_insert + sift_up</h3><p>Insere no final do array. Sobe trocando com o pai enquanto for menor.</p></div></div>
+          <div class="step"><div class="sn" style="background:var(--amber);">2</div><div class="sb"><h3>heap_pop + sift_down</h3><p>Remove a raiz (menor elemento). Move o último para a raiz e desce trocando com o menor filho.</p></div></div>
+          <div class="step"><div class="sn" style="background:var(--amber);">3</div><div class="sb"><h3>Custo total</h3><p>n inserções + n remoções = <strong style="font-weight:500;">O(n log n)</strong>. Com k ≤ 256 símbolos, é praticamente constante.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.07em;">sift_down — reorganiza após pop</p>
+        <div class="cb"><span class="kw">static void</span> <span class="fn">sift_down</span>(MinHeap *h, <span class="kw">int</span> i) {
+  <span class="kw">for</span> (;;) {
+    <span class="kw">int</span> smallest = i;
+    <span class="kw">int</span> l = <span class="nm">2</span>*i+<span class="nm">1</span>, r = <span class="nm">2</span>*i+<span class="nm">2</span>;
+    <span class="kw">if</span> (l < h->size &&
+        h->data[l]->freq <
+        h->data[smallest]->freq)
+      smallest = l;
+    <span class="kw">if</span> (r < h->size &&
+        h->data[r]->freq <
+        h->data[smallest]->freq)
+      smallest = r;
+    <span class="kw">if</span> (smallest == i) <span class="kw">break</span>;
+    swap(&h->data[i],
+         &h->data[smallest]);
+    i = smallest;
+  }
+}</div>
+      </div>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>9 / 12</span></div>
+  </div>
+</div>
+
+<!-- S10 CLI -->
+<div class="slide" id="s10">
+  <div class="sc">
+    <div class="sh"><div class="snum">08 · uso</div><div class="stitle">Interface de linha de comando</div><div class="sline"></div></div>
+    <div class="tcol" style="flex:1;align-items:start;">
+      <div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.07em;">Compilar</p>
+        <div class="cb"><span class="cm"># compilar todos os módulos</span>
+<span class="bs">gcc main.c encode.c decode.c \
+    tree.c heap.c bitio.c \
+    -o huffman</span></div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin:.85rem 0 .65rem;text-transform:uppercase;letter-spacing:.07em;">Comprimir</p>
+        <div class="cb"><span class="bs">./huffman <span class="st">-c</span> entrada.txt saida.huff</span></div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin:.85rem 0 .65rem;text-transform:uppercase;letter-spacing:.07em;">Descomprimir</p>
+        <div class="cb"><span class="bs">./huffman <span class="st">-d</span> saida.huff restaurado.txt</span></div>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:500;color:var(--gray);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.07em;">Verificar corretude</p>
+        <div class="cb"><span class="bs">diff entrada.txt restaurado.txt</span>
+<span class="st"># sem output = arquivos idênticos ✓</span></div>
+        <div class="hb hb-t" style="margin-top:1rem;">
+          <p><strong style="font-weight:500;">Corretude verificada:</strong> todos os 4 arquivos de teste foram restaurados byte a byte sem nenhuma diferença.</p>
+        </div>
+        <div class="hb hb-b" style="margin-top:.85rem;">
+          <p><strong style="font-weight:500;">Windows:</strong> usar <span class="mono" style="background:var(--al);">.\huffman.exe</span> no lugar de <span class="mono" style="background:var(--al);">./huffman</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>10 / 12</span></div>
+  </div>
+</div>
+
+<!-- S11 RESULTADOS -->
+<div class="slide" id="s11">
+  <div class="sc">
+    <div class="sh"><div class="snum">09 · resultados</div><div class="stitle">Resultados reais de compressão</div><div class="sline"></div></div>
+    <table class="rt-table" style="margin-bottom:1rem;">
+      <thead><tr><th>Arquivo</th><th>Original</th><th>Comprimido</th><th>Taxa</th><th style="text-align:left;padding-left:16px;">Visualização</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="fname">dom_casmurro.txt</div><div class="fdesc">texto ~1MB</div></td>
+          <td>~1.000.000 B</td><td>~565.000 B</td>
+          <td style="color:var(--teal);font-weight:500;">56,5%</td>
+          <td style="padding-left:16px;"><div style="display:flex;align-items:center;gap:8px;"><div style="background:var(--border);border-radius:4px;height:10px;width:100px;flex-shrink:0;"><div style="width:56.5%;height:10px;border-radius:4px;background:var(--teal);"></div></div><span style="font-size:12px;color:var(--teal);">−43,5%</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="fname">test_binary.bin</div><div class="fdesc">executável /bin/ls</div></td>
+          <td>142.312 B</td><td>108.222 B</td>
+          <td style="color:var(--accent);font-weight:500;">76,1%</td>
+          <td style="padding-left:16px;"><div style="display:flex;align-items:center;gap:8px;"><div style="background:var(--border);border-radius:4px;height:10px;width:100px;flex-shrink:0;"><div style="width:76%;height:10px;border-radius:4px;background:var(--accent);"></div></div><span style="font-size:12px;color:var(--accent);">−23,9%</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="fname">test_rep.txt</div><div class="fdesc">alta repetição, 36 B</div></td>
+          <td>36 B</td><td>81 B</td>
+          <td style="color:var(--amber);font-weight:500;">225% ⚠</td>
+          <td style="padding-left:16px;"><div style="display:flex;align-items:center;gap:8px;"><div style="background:var(--border);border-radius:4px;height:10px;width:100px;flex-shrink:0;"><div style="width:100px;height:10px;border-radius:4px;background:var(--amber);"></div></div><span style="font-size:12px;color:var(--amber);">overhead</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="fname">test_all.bin</div><div class="fdesc">256 bytes × 100</div></td>
+          <td>25.600 B</td><td>27.909 B</td>
+          <td style="color:var(--amber);font-weight:500;">109% ⚠</td>
+          <td style="padding-left:16px;"><div style="display:flex;align-items:center;gap:8px;"><div style="background:var(--border);border-radius:4px;height:10px;width:100px;flex-shrink:0;"><div style="width:100px;height:10px;border-radius:4px;background:var(--amber);opacity:.6;"></div></div><span style="font-size:12px;color:var(--amber);">overhead</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="hb hb-a">
+      <p><strong style="font-weight:500;">⚠ Comportamento esperado:</strong> arquivos pequenos ou com entropia máxima ficam maiores — o cabeçalho representa overhead puro. Confirma a teoria do algoritmo.</p>
+    </div>
+    <div class="sfooter"><span>Algoritmo de Huffman — Implementação em C</span><span>11 / 12</span></div>
+  </div>
+</div>
+
+<!-- S12 FIM -->
+<div class="slide final" id="s12">
+  <div class="fin-icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+  <div class="fin-t">Obrigado!</div>
+  <div class="fin-s">Dúvidas?</div>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1.75rem;">
+    <span class="badge bb"><i class="ti ti-brand-github" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"></i>github.com/MontDeP/...</span>
+    <span class="badge bt">6 módulos em C</span>
+    <span class="badge ba">4 arquivos de teste</span>
+    <span class="badge bc">corretude verificada ✓</span>
+  </div>
+  <div style="margin-top:2.25rem;font-size:15px;color:var(--gray);">
+    <strong style="color:var(--black);">Maurício Monteiro &nbsp;·&nbsp; Heitor Fernandes &nbsp;·&nbsp; Mathues Solino</strong><br>
+    <span style="font-size:13px;display:block;margin-top:5px;">Ciência da Computação — Estrutura de Dados II · 2026</span>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+let cur=1,tot=12;
+function buildDots(){
+  const d=document.getElementById('dots');
+  d.innerHTML='';
+  for(let i=1;i<=tot;i++){
+    const s=document.createElement('span');
+    s.className='dot'+(i===cur?' on':'');
+    s.onclick=(()=>{const x=i;return()=>jump(x);})();
+    d.appendChild(s);
+  }
+}
+function jump(n){
+  document.getElementById('s'+cur).classList.remove('on');
+  cur=n;
+  document.getElementById('s'+cur).classList.add('on');
+  document.getElementById('cnt').textContent=cur+' / '+tot;
+  document.getElementById('pb').disabled=cur===1;
+  document.getElementById('nb').disabled=cur===tot;
+  buildDots();
+}
+function go(d){jump(cur+d);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'&&cur<tot)go(1);
+  if(e.key==='ArrowLeft'&&cur>1)go(-1);
+});
+buildDots();
+</script>
